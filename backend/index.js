@@ -15,7 +15,6 @@ app.use(express.json());
 
 app.use("/api/scans", scanRoutes);
  
-
 mongoose
   .connect(mongoURI, {
     useNewUrlParser: true,
