@@ -1,0 +1,27 @@
+// models/Project.js
+import mongoose from "mongoose";
+
+
+const projectSchema = new mongoose.Schema(
+  {
+    userId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "User",
+      required: true,
+    },
+    name: { type: String, required: true },
+    description: String,
+    urls: [String],
+    scans: [{ type: mongoose.Schema.Types.ObjectId, ref: "Scan" }],
+    settings: {
+      scheduledScans: { type: Boolean, default: false },
+      scanFrequency: String, // daily, weekly, monthly
+      notifications: { type: Boolean, default: true },
+    },
+  },
+  { timestamps: true }
+);
+
+const Project = mongoose.model("Project", projectSchema);
+
+export default Project;
