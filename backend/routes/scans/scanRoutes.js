@@ -30,14 +30,13 @@ async function scanBackground(scanId) {
     });
   }
 }
-
+ 
 // POST /api/scans - Create new scan
 router.post("/", async (req, res) => {
   try {
     const { url, settings } = req.body;
 
     const scan = new Scan({
-      // userId: req.user?.id,
       url,
       settings: settings || {},
       status: "pending",
@@ -55,7 +54,7 @@ router.post("/", async (req, res) => {
 // GET /api/scans - Get user's scans
 router.get("/", async (req, res) => {
   try {
-    const { page = 1, limit = 30, status } = req.query;
+    const { page = 1, limit = 10, status } = req.query;
     const query = {};
 
     if (req.user?.id) query.userId = req.user.id;

@@ -38,16 +38,25 @@ export default function ScanDetails({ scanId }) {
 
   return (
     <div className="mt-4 border p-3 text-gray-500">
-      <h2 className="text-lg font-semibold mb-2">Scan Details</h2>
+      <h2 className="text-lg font-semibold mb-2 ">Scan Details</h2>
       <p>
-        <strong>URL:</strong> {scan.url}
+        {" "}
+        <strong>URL:</strong> {scan.url}{" "}
       </p>
       <p>
-        <strong>Status:</strong> {scan.status}
+        <strong>Status:</strong> {scan.status}{" "}
       </p>
       <p>
-        <strong>Created At:</strong> {new Date(scan.createdAt).toLocaleString()}
+        {" "}
+        <strong>Created At:</strong> {new Date(scan.createdAt).toLocaleString()}{" "}
       </p>
+
+      <h3 className="mt-4 font-medium">Performance:</h3>
+      <ul>
+        <li>Scan Duration: {scan.performance?.scanDuration || "N/A"}s</li>
+        <li>Page Load Time: {scan.performance?.pageLoadTime || "N/A"}s</li>
+        <li>Lighthouse Score: {scan.performance?.lighthouseScore || "N/A"}</li>
+      </ul>
 
       {scan.status === "completed" && scan.results && (
         <>
@@ -55,22 +64,12 @@ export default function ScanDetails({ scanId }) {
           <pre className="bg-gray-100 p-2 overflow-x-auto text-sm">
             {JSON.stringify(scan.results.violations, null, 2)}
           </pre>
-
-          <h3 className="mt-4 font-medium">Performance:</h3>
-          <ul>
-            <li>Scan Duration: {scan.performance?.scanDuration || "N/A"}s</li>
-            <li>Page Load Time: {scan.performance?.pageLoadTime || "N/A"}s</li>
-            <li>
-              Lighthouse Score: {scan.performance?.lighthouseScore || "N/A"}
-            </li>
-          </ul>
         </>
       )}
 
       {scan.status === "failed" && (
         <p className="text-red-600 mt-2">Scan failed: {scan.error}</p>
       )}
-      
     </div>
   );
 }
